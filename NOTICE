@@ -1,8 +1,12 @@
-webos25/kmod -- eARC route kernel module for LG webOS 25 (5.4.268 kernels)
+earc_route -- eARC route kernel module for LG webOS 6 (4.4.84 kernels), with HBR
 
-Everything in this directory is licensed GPL-2.0-only; the full text is in
-LICENSE. The rest of this repository is LGPL-2.1-or-later, and nothing here
-relicenses it, nor does any other part of the repository link this code.
+Everything in this repository is licensed GPL-2.0-only; the full text is in
+LICENSE. It is a Linux kernel module and its tools; programs that open
+/dev/earc_route are separate programs and are not covered by it.
+
+This is the webOS 6 (4.4) target of dts_restore_plus's webos25/kmod
+(https://github.com/josippapez/dts_restore_plus, commit e42c98eb, GPL-2.0-only)
+plus the HBR hooks (second commit, from sostk/native-jelly#46, by Mokto).
 
 earc_route.c is derived from Glasshouse's native-route.c, and build.py from its
 build-target.py (https://github.com/rorygallagher2024/glasshouse,
