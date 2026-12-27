@@ -37,6 +37,9 @@ any kernel whose stock modules disagree with the build, and the module checks ev
 refuses to arm on anything else, so other firmware gets no HBR rather than a wrong patch. It runs in the TV's
 kernel: use it at your own risk.
 
+Firmware **03.41.00** (LG OLED C1) is accepted too: its code differs only in debug line numbers (`EARC_ALT_SHAPES` in
+`target/legacy-audio/target.h`). Checked in QEMU and by player logs on one TV; the receiver's display is not confirmed.
+
 ## What the hooks do
 
 While an app holds the lease:

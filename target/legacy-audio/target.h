@@ -23,6 +23,10 @@
     X(_AUDIO_ConnectOutput_FindOutCtrlModule, 290, 0x6d51cac6) \
     X(_AUDIO_ConnectOutput_FindConnectModule, 508, 0x4d33bae8) \
     X(_AUDIO_ConnectOutput_FindOutModule, 352, 0x47d00ffc)
+/* C1 firmware 03.41.00: only debug line numbers passed to LG's logging differ (each 3 higher). */
+#define EARC_ALT_SHAPES(X) \
+    X(AUDIO_SetIecOutEncodedType, 0x04c0a642) \
+    X(AUDIO_GetMainAudioIndex, 0xec747d8b)
 #include "../../core/code.h"
 
 /* Encoded types: 3 = ARC port; 6 = MAT, LG's HBR passthrough. The shapes pin these values

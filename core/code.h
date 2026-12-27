@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* The kernel functions a BRK target reads, found by name and accepted by shape. Before
- * including: EARC_FUNCTIONS(X), X(name, count, shape). A shape is FNV-1a over the function's
+ * including: EARC_FUNCTIONS(X), X(name, count, shape), and EARC_ALT_SHAPES(X), X(name, shape),
+ * for further analysed builds of the same code. A shape is FNV-1a over the function's
  * count instructions with every link-time immediate masked (ADRP/ADR, B/BL targets, offsets
  * from an ADRP-derived base): builds of one source share it, while opcodes, registers,
  * struct offsets and constants stay pinned. Shared by the module and test/legacy-audio/check.c. */
@@ -25,6 +26,14 @@ static const struct earc_function {
     EARC_FUNCTIONS(EARC_ROW)
 #undef EARC_ROW
 };
+
+static int earc_shape_known(u32 function, u32 shape)
+{
+#define EARC_ALT(name, alt) if (function == EF_##name && shape == (alt)) return 1;
+    EARC_ALT_SHAPES(EARC_ALT)
+#undef EARC_ALT
+    return shape == earc_functions[function].shape;
+}
 
 struct earc_scan {
     u32 shape, found;  /* found: accesses of the requested width and direction */
@@ -106,7 +115,7 @@ static const char *earc_check(const struct earc_code *fns)
         if (!fns[index].address)
             return earc_functions[index].name;
         earc_scan(&fns[index], 0, 0, &scan);
-        if (scan.shape != earc_functions[index].shape)
+        if (!earc_shape_known(index, scan.shape))
             return earc_functions[index].name;
     }
     return 0;
